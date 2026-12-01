@@ -73,6 +73,11 @@ The ranking shows the highest observed concurrent player counts within the datas
 
 The analysis also considers observed days and average daily peak CCU to distinguish games with different sampling coverage.
 
+### CCU Activity Trends
+
+The following chart compares the 7-day moving average of daily peak concurrent players for three major Steam games.
+
+![CCU Activity Trends](docs/images/ccu-trend.png)
 
 ## Data Coverage and Freshness
 
