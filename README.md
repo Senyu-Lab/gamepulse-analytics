@@ -11,6 +11,8 @@ The current analysis focuses on:
 - Free-to-play and paid game market comparisons
 - Review volume and positive review rates
 - Peak concurrent player rankings
+- CCU activity trends using a 7-day moving average
+- CCU volatility comparisons
 - Data quality and sampling limitations
 
 ## Data Sources
@@ -79,6 +81,27 @@ The following chart compares the 7-day moving average of daily peak concurrent p
 
 ![CCU Activity Trends](docs/images/ccu-trend.png)
 
+### CCU Volatility Analysis
+
+![CCU Volatility Comparison](docs/images/ccu-volatility.png)
+
+This analysis compares games with relatively high and low variation in their daily peak concurrent player counts.
+
+Volatility is measured using the coefficient of variation (CV):
+
+`CV = (Population Standard Deviation / Average Daily Peak CCU) × 100%`
+
+To improve comparability, the analysis includes games with at least 90 observed days and an average daily peak CCU of at least 10,000. It then selects the 10 games with the highest CV and the 10 games with the lowest CV.
+
+Key observations from the current dataset:
+
+- The Outlast Trials has the highest CV among the selected games at 133.97%.
+- Path of Exile and Enshrouded also show high relative volatility, at 123.71% and 114.83%.
+- Wallpaper Engine has the lowest CV at 5.23%, followed by OBS Studio at 6.55% and Counter-Strike 2 at 7.41%.
+- Counter-Strike 2 combines a high average daily peak CCU with relatively low variation during the observation window.
+
+A higher CV indicates greater relative variation, not necessarily worse game performance. Updates, promotions, seasonal events, and product lifecycle stages may influence CCU patterns; this analysis does not identify the cause of individual fluctuations.
+
 ## Data Coverage and Freshness
 
 - The CCU analysis covers daily observations from August 6, 2026 to November 15, 2026 (102 calendar days).
@@ -86,6 +109,7 @@ The following chart compares the 7-day moving average of daily peak concurrent p
 - Games Index and Health Tiers are analyzed as dataset snapshots. Their values may change in future downloads.
 - The analysis reflects the downloaded datasets and is not a real-time Steam dashboard.
 - Results may differ when the source datasets are updated or downloaded again.
+
 ## Data Limitations
 
 - CCU refers to the maximum concurrent players recorded for a game on a given day. It is not DAU.
@@ -93,9 +117,11 @@ The following chart compares the 7-day moving average of daily peak concurrent p
 - Games can have different numbers of observed days.
 - Missing observations do not imply zero players.
 - Review counts are not equivalent to sales, revenue, or player retention.
+- CCU volatility is descriptive and does not establish why player activity changes.
+- The volatility comparison may include software products listed on Steam that are not conventional games.
 
 ## Version
 
 v1.0.0 — Initial release
 
-The initial release includes data preprocessing, DuckDB integration, SQL analysis, and CCU visualization.
+The project has since been extended with CCU activity trend and volatility analyses, alongside the original data preprocessing, DuckDB integration, SQL analysis, and visualizations.
