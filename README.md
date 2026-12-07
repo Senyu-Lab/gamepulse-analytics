@@ -13,6 +13,7 @@ The current analysis focuses on:
 - Peak concurrent player rankings
 - CCU activity trends using a 7-day moving average
 - CCU volatility comparisons
+- Weekday vs. weekend CCU comparisons
 - Data quality and sampling limitations
 
 ## Data Sources
@@ -102,6 +103,18 @@ Key observations from the current dataset:
 
 A higher CV indicates greater relative variation, not necessarily worse game performance. Updates, promotions, seasonal events, and product lifecycle stages may influence CCU patterns; this analysis does not identify the cause of individual fluctuations.
 
+### Weekday vs. Weekend CCU Analysis
+
+![Weekday vs. Weekend CCU Effect](docs/images/ccu-weekend-effect.png)
+
+This analysis compares each game's average daily peak CCU on weekdays (Monday–Friday) and weekends (Saturday–Sunday). Weekend lift is calculated as:
+
+`Weekend Lift = (Weekend Average Daily Peak CCU - Weekday Average Daily Peak CCU) / Weekday Average Daily Peak CCU × 100%`
+
+The comparison includes games with at least 90 observed days, observations on both weekdays and weekends, and an average of the weekday and weekend CCU averages of at least 10,000. The visualization highlights the 10 games with the highest weekend lift and the 10 games with the lowest weekend lift.
+
+In the current dataset, Path of Exile shows the largest weekend increase among the selected games (+59.88%), while Limbus Company shows the largest decrease (-7.26%). These are descriptive differences in daily peak CCU, not evidence that weekends cause changes in player activity.
+
 ## Data Coverage and Freshness
 
 - The CCU analysis covers daily observations from August 6, 2026 to November 15, 2026 (102 calendar days).
@@ -117,7 +130,8 @@ A higher CV indicates greater relative variation, not necessarily worse game per
 - Games can have different numbers of observed days.
 - Missing observations do not imply zero players.
 - Review counts are not equivalent to sales, revenue, or player retention.
-- CCU volatility is descriptive and does not establish why player activity changes.
+- CCU volatility and weekday/weekend differences are descriptive and do not establish why player activity changes.
+- Weekday/weekend comparisons use observed daily peak CCU values and may be affected by game-specific sampling coverage.
 - The volatility comparison may include software products listed on Steam that are not conventional games.
 
 ## Version
